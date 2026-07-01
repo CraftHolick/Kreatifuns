@@ -329,9 +329,14 @@ export function CinematicFooter({ hidePortfolioButton = false }: { hidePortfolio
                             </div>
 
                             <div className="flex flex-wrap justify-center gap-3 md:gap-6 w-full mt-2">
-                                {['Instagram', 'LinkedIn', 'Dribbble', 'Behance'].map((s) => (
-                                    <MagneticButton key={s} as="a" href="#" className="footer-glass-pill px-6 py-3 rounded-full text-slate-500 font-medium text-xs md:text-sm hover:text-slate-900">
-                                        {s}
+                                {[
+                                    { name: 'Instagram', href: 'https://www.instagram.com/kreatifuns/' },
+                                    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/kreatifuns/' },
+                                    { name: 'Facebook', href: 'https://www.facebook.com/kreatifuns/' },
+                                    { name: 'Twitter', href: 'https://twitter.com/kreatifuns' },
+                                ].map((s) => (
+                                    <MagneticButton key={s.name} as="a" href={s.href} target="_blank" rel="noopener noreferrer" className="footer-glass-pill px-6 py-3 rounded-full text-slate-500 font-medium text-xs md:text-sm hover:text-slate-900">
+                                        {s.name}
                                     </MagneticButton>
                                 ))}
                             </div>

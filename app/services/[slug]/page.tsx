@@ -5,9 +5,10 @@ import { use } from "react";
 import { motion, useMotionValue, useAnimationFrame, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ArrowUpRight } from "lucide-react";
-import { services, projects } from "@/data/projects";
+import { CheckCircle2, ArrowRight, ArrowUpRight } from "lucide-react";
+import { services, isVideoUrl, projects } from "@/data/projects";
 import { WorkCard } from "@/components/ui/work-card";
+import { VideoPlayer } from "@/components/ui/video-player";
 import { PortfolioWall } from "@/components/ui/portfolio-wall";
 import { HeroBackground } from "@/components/ui/hero-background";
 
@@ -95,13 +96,21 @@ export default function ServiceDetailPage({ params }: Props) {
 
         {/* Hero image background */}
         <div className="absolute inset-0 z-0">
-          <Image
-            src={service.heroImage}
-            alt={service.title}
-            fill
-            className="object-cover opacity-10"
-            priority
-          />
+          {isVideoUrl(service.heroImage) ? (
+            <VideoPlayer
+              url={service.heroImage}
+              isBackground={true}
+              className="absolute inset-0 w-full h-full opacity-10"
+            />
+          ) : (
+            <Image
+              src={service.heroImage}
+              alt={service.title}
+              fill
+              className="object-cover opacity-10"
+              priority
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-[#FDFBF7]/60 via-[#FDFBF7]/80 to-[#FDFBF7]" />
         </div>
 
@@ -195,7 +204,7 @@ export default function ServiceDetailPage({ params }: Props) {
             </p>
           </motion.div>
 
-          <PortfolioWall />
+          <PortfolioWall serviceSlug={service.slug} />
 
           {/* CTA to full portfolio */}
           <motion.div
@@ -246,12 +255,20 @@ export default function ServiceDetailPage({ params }: Props) {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="relative aspect-[4/3] rounded-[32px] overflow-hidden shadow-2xl"
           >
-            <Image
-              src={service.heroImage}
-              alt={service.title}
-              fill
-              className="object-cover"
-            />
+            {isVideoUrl(service.heroImage) ? (
+              <VideoPlayer
+                url={service.heroImage}
+                isBackground={true}
+                className="absolute inset-0 w-full h-full"
+              />
+            ) : (
+              <Image
+                src={service.heroImage}
+                alt={service.title}
+                fill
+                className="object-cover"
+              />
+            )}
           </motion.div>
         </div>
       </section>
@@ -281,8 +298,16 @@ export default function ServiceDetailPage({ params }: Props) {
       {/* ══════════════════════════════════════════════════════════════════
           SECTION 4: WORKFLOW
       ══════════════════════════════════════════════════════════════════ */}
-      <section className="py-28 md:py-36 bg-gray-900 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="relative py-28 md:py-36 bg-[#FDFBF7] overflow-hidden border-y border-gray-100">
+        {/* Grid background */}
+        <div className="absolute inset-0 z-0 pointer-events-none opacity-50" style={{
+          backgroundImage: `linear-gradient(rgba(150,160,180,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(150,160,180,0.2) 1px, transparent 1px)`,
+          backgroundSize: "14px 14px",
+        }} />
+        {/* Soft glow */}
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none z-0" style={{ background: "radial-gradient(circle, rgba(61,139,255,.06) 0%, transparent 70%)", filter: "blur(120px)" }} />
+
+        <div className="relative z-10 max-w-6xl mx-auto px-6">
           <motion.div
             className="text-center mb-20"
             initial={{ opacity: 0, y: 20 }}
@@ -290,10 +315,10 @@ export default function ServiceDetailPage({ params }: Props) {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <span className="text-xs font-bold tracking-widest text-blue-400 uppercase mb-4 block">
+            <span className="text-xs font-bold tracking-widest text-blue-600 uppercase mb-4 block">
               Our Process
             </span>
-            <h2 className="text-4xl md:text-6xl font-serif font-medium text-white tracking-tight">
+            <h2 className="text-4xl md:text-6xl font-serif font-medium text-gray-900 tracking-tight">
               How We Work
             </h2>
           </motion.div>
@@ -306,7 +331,7 @@ export default function ServiceDetailPage({ params }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="relative p-6 rounded-[24px] bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all group"
+                className="relative p-6 rounded-[24px] bg-white border border-gray-200/80 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all group"
               >
                 <div
                   className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-sm font-bold mb-5 shadow-lg"
@@ -314,12 +339,12 @@ export default function ServiceDetailPage({ params }: Props) {
                 >
                   {w.step}
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-3">{w.title}</h3>
-                <p className="text-sm text-gray-400 leading-relaxed">{w.description}</p>
+                <h3 className="text-lg font-semibold text-gray-900 mb-3">{w.title}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">{w.description}</p>
 
                 {/* Connector line */}
                 {i < service.workflow.length - 1 && (
-                  <div className="hidden lg:block absolute top-11 -right-3 w-6 h-px bg-white/20 z-10" />
+                  <div className="hidden lg:block absolute top-11 -right-3 w-6 h-px bg-gray-300 z-10" />
                 )}
               </motion.div>
             ))}

@@ -19,6 +19,9 @@ import { useState, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import { services, projects, isVideoUrl } from "@/data/projects";
+import { WorkCard } from "@/components/ui/work-card";
+import { VideoPlayer } from "@/components/ui/video-player";
 import { HeroBackground } from "@/components/ui/hero-background"
 import ClientStories from "@/components/ui/client-stories"
 import { CinematicFooter } from "@/components/ui/motion-footer";
@@ -176,12 +179,20 @@ const PortfolioCard = ({ item, index, containerRef, router }: any) => {
           cursor-pointer
         "
       >
-        <Image
-          src={item.media}
-          alt={item.title}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
-        />
+        {item.type === "video" || isVideoUrl(item.media) ? (
+          <VideoPlayer
+            url={item.media}
+            isBackground={true}
+            className="w-full h-full transition-transform duration-700 group-hover:scale-110"
+          />
+        ) : (
+          <Image
+            src={item.media}
+            alt={item.title}
+            fill
+            className="object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+        )}
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, transparent 0%, rgba(0,0,0,.45) 100%)' }} />
@@ -253,48 +264,42 @@ export default function LandingPage() {
     }, 600);
   };
 
-  const portfolio = [
+  const portfolioDisplay = [
     {
-      media: "/Portofolio/7.png",
+      media: "/Portofolio/4.png",
       type: "image",
       title: "Social Media Management",
       category: "Social Media",
       slug: "social-media-management",
     },
     {
-      media: "/Portofolio/1.png",
+      media: "/Portofolio/Poster1.png",
       type: "image",
       title: "Branding & Visual Identity",
       category: "Branding",
       slug: "brand-visual-identity",
     },
     {
-      media: "/Portofolio/3.png",
+      media: "/Portofolio/Golf2.jpg",
       type: "image",
       title: "Photography",
       category: "Photography",
       slug: "photography",
     },
     {
-      media: "/Portofolio/2.png",
-      type: "image",
+      media: "https://youtube.com/shorts/6fnzWfg9v2Q?feature=share",
+      type: "video",
       title: "Video Production",
       category: "Video",
       slug: "video-production",
     },
     {
-      media: "/Portofolio/4.png",
+      media: "/Portofolio/6.png",
       type: "image",
       title: "Website & UI/UX",
       category: "Web Design",
       slug: "website-uiux",
     },
-  ]
-
-  const portfolioDisplay = [
-    ...portfolio,
-    ...portfolio,
-
   ]
 
   const testimonials = [
@@ -391,16 +396,12 @@ before:backdrop-blur-sm
       duration-500
       "
       >
-        {item.type === "video" ? (
-          <video
+        {item.type === "video" || isVideoUrl(item.media) ? (
+          <VideoPlayer
             key={item.media}
-            src={item.media}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            url={item.media}
+            isBackground={true}
+            className="w-full h-full transition-transform duration-700 group-hover:scale-110"
           />
         ) : (
           <Image
@@ -505,7 +506,8 @@ before:backdrop-blur-sm
             <a href="#home" onClick={(e) => handleNavClick(e, 'home', 'Home')} className="hover:text-brand-coral transition-colors">Home</a>
             <a href="#services" onClick={(e) => handleNavClick(e, 'services', 'Services')} className="hover:text-brand-coral transition-colors">Services</a>
             <Link href="/work" className="hover:text-brand-coral transition-colors">Our Work</Link>
-            <a href="#about" onClick={(e) => handleNavClick(e, 'about', 'About')} className="hover:text-brand-coral transition-colors">About</a>
+            <Link href="/portfolio" className="hover:text-brand-coral transition-colors">Portofolio</Link>
+            <Link href="/about" className="hover:text-brand-coral transition-colors">About</Link>
             <a href="#contact" onClick={(e) => handleNavClick(e, 'contact', 'Contact')} className="hover:text-brand-coral transition-colors">Contact</a>
           </div>
 
@@ -527,7 +529,8 @@ before:backdrop-blur-sm
             <a href="#home" onClick={(e) => handleNavClick(e, 'home', 'Home')} className="text-slate-600 hover:text-brand-coral font-medium text-lg">Home</a>
             <a href="#services" onClick={(e) => handleNavClick(e, 'services', 'Services')} className="text-slate-600 hover:text-brand-coral font-medium text-lg">Services</a>
             <Link href="/work" className="text-slate-600 hover:text-brand-coral font-medium text-lg">Our Work</Link>
-            <a href="#about" onClick={(e) => handleNavClick(e, 'about', 'About')} className="text-slate-600 hover:text-brand-coral font-medium text-lg">About</a>
+            <Link href="/portfolio" className="text-slate-600 hover:text-brand-coral font-medium text-lg">Portofolio</Link>
+            <Link href="/about" className="text-slate-600 hover:text-brand-coral font-medium text-lg">About</Link>
             <button className="px-6 py-3 rounded-full bg-brand-navy text-white mt-4 font-medium w-full shadow-lg">
               Mulai Konsultasi
             </button>
@@ -637,23 +640,15 @@ before:backdrop-blur-sm
               className="absolute right-[-2%] bottom-[0%] w-[30%] aspect-[9/16] rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.6)] border border-white/10 z-40 group"
             >
 
-              <video
-                src="/Portofolio/Video1.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              <VideoPlayer
+                url="https://www.youtube.com/watch?v=6fnzWfg9v2Q"
+                isBackground={true}
+                className="w-full h-full transition-transform duration-700 group-hover:scale-105"
               />
 
               <div className="absolute inset-0 bg-brand-navy/30 mix-blend-overlay" />
 
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-110 transition">
-                  <Play className="w-5 h-5 text-white ml-1" />
-                </div>
-              </div>
+
 
             </motion.div>
 
@@ -879,7 +874,7 @@ before:backdrop-blur-sm
       < ClientStories />
 
       <div id="contact">
-        <CinematicFooter />
+        <CinematicFooter hidePortfolioButton={true} />
       </div>
 
       {/* Page Transition Overlay */}

@@ -1,13 +1,15 @@
 "use client";
 
 import { notFound } from "next/navigation";
-import { use, useState } from "react";
+import { use, useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { projects, services } from "@/data/projects";
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { projects, services, isVideoUrl } from "@/data/projects";
 import { WorkCard } from "@/components/ui/work-card";
+import { VideoPlayer } from "@/components/ui/video-player";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -174,7 +176,11 @@ function ServicePortfolioView({ serviceSlug }: { serviceSlug: string }) {
             </div>
 
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-0">
-              <Image src={service.heroImage} alt="" fill className="object-cover opacity-15" />
+              {isVideoUrl(service.heroImage) ? (
+                <VideoPlayer url={service.heroImage} isBackground={true} className="w-full h-full opacity-15" />
+              ) : (
+                <Image src={service.heroImage} alt="" fill className="object-cover opacity-15" />
+              )}
               <div className="absolute inset-0 bg-blue-600/40" />
             </div>
           </motion.div>
@@ -192,6 +198,20 @@ function ProjectCaseStudyView({ projectSlug }: { projectSlug: string }) {
   const projectIndex = projects.findIndex((p) => p.slug === projectSlug);
   const project = projects[projectIndex];
 
+  const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && fullscreenImage) {
+        setFullscreenImage(null);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [fullscreenImage]);
+
   // Find next project — same service first, then wrap around
   let nextProject = projects.find(
     (p, i) => p.serviceSlug === project.serviceSlug && i > projectIndex
@@ -202,6 +222,45 @@ function ProjectCaseStudyView({ projectSlug }: { projectSlug: string }) {
 
   return (
     <article className="w-full pb-32">
+      {mounted && createPortal(
+        <AnimatePresence>
+          {fullscreenImage && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-xl p-4 md:p-12"
+              onClick={() => setFullscreenImage(null)}
+            >
+              <button
+                className="absolute top-6 right-6 md:top-8 md:right-8 w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors backdrop-blur-md z-10"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setFullscreenImage(null);
+                }}
+              >
+                <X size={24} />
+              </button>
+              
+              <motion.div 
+                 initial={{ scale: 0.9, opacity: 0, y: 20 }}
+                 animate={{ scale: 1, opacity: 1, y: 0 }}
+                 exit={{ scale: 0.9, opacity: 0, y: 20 }}
+                 transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                 className="relative w-full h-full flex items-center justify-center"
+                 onClick={(e) => e.stopPropagation()}
+              >
+                <img
+                  src={fullscreenImage}
+                  alt="Fullscreen"
+                  className="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
+                />
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       {/* ── Project Hero ──────────────────────────────────────────────── */}
       <section className="px-6 md:px-8 max-w-[1400px] mx-auto mb-16 md:mb-24">
@@ -238,7 +297,11 @@ function ProjectCaseStudyView({ projectSlug }: { projectSlug: string }) {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
         >
-          <Image src={project.hero} alt={project.title} fill className="object-cover" priority />
+          {isVideoUrl(project.hero) ? (
+            <VideoPlayer url={project.hero} isBackground={true} className="w-full h-full" />
+          ) : (
+            <Image src={project.hero} alt={project.title} fill className="object-cover" priority />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
         </motion.div>
 
@@ -296,12 +359,13 @@ function ProjectCaseStudyView({ projectSlug }: { projectSlug: string }) {
               {project.gallery.map((img, i) => (
                 <motion.div
                   key={i}
-                  className={`relative rounded-[24px] overflow-hidden bg-gray-100 shadow-lg ${i === 0 && project.gallery.length % 2 !== 0 ? "md:col-span-2 aspect-[16/9]" : "aspect-square md:aspect-[4/3]"}`}
+                  className={`relative rounded-[24px] overflow-hidden bg-gray-100 shadow-lg cursor-pointer ${i === 0 && project.gallery.length % 2 !== 0 ? "md:col-span-2 aspect-[16/9]" : "aspect-square md:aspect-[4/3]"}`}
                   initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: i * 0.1 }}
                   whileHover={{ scale: 1.02 }}
+                  onClick={() => setFullscreenImage(img)}
                 >
                   <Image src={img} alt={`${project.title} — image ${i + 1}`} fill className="object-cover transition-transform duration-700 hover:scale-105" />
                 </motion.div>
@@ -316,7 +380,7 @@ function ProjectCaseStudyView({ projectSlug }: { projectSlug: string }) {
             <span className="text-xs font-bold tracking-widest text-blue-600 uppercase mb-4 block">Video</span>
             <h2 className="text-3xl font-serif font-medium text-gray-900 mb-8">Watch the Work</h2>
             <div className="relative w-full aspect-video rounded-[28px] overflow-hidden shadow-2xl bg-black">
-              <video src={project.video} controls className="w-full h-full object-cover" />
+              <VideoPlayer url={project.video} controls={true} className="w-full h-full" />
             </div>
           </motion.div>
         )}
@@ -351,7 +415,11 @@ function ProjectCaseStudyView({ projectSlug }: { projectSlug: string }) {
                 View Case Study <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
               </div>
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-0">
-                <Image src={nextProject.thumbnail} alt="" fill className="object-cover opacity-20 mix-blend-overlay" />
+                {isVideoUrl(nextProject.thumbnail) ? (
+                  <VideoPlayer url={nextProject.thumbnail} isBackground={true} className="w-full h-full opacity-20 mix-blend-overlay" />
+                ) : (
+                  <Image src={nextProject.thumbnail} alt="" fill className="object-cover opacity-20 mix-blend-overlay" />
+                )}
                 <div className="absolute inset-0 bg-blue-600/60" />
               </div>
             </motion.div>

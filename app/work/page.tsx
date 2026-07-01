@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { services, projects } from "@/data/projects";
+import { services, projects, isVideoUrl } from "@/data/projects";
+import { VideoPlayer } from "@/components/ui/video-player";
 
 // Accent colors per service index
 const accents = [
@@ -81,19 +82,27 @@ export default function OurWorkPage() {
                   <div className="relative w-full h-full grid grid-cols-2 lg:grid-cols-4 gap-0">
                     {serviceProjects.map((project, pIdx) => (
                       <Link
-                        key={project.id}
+                        key={`${project.id}-${pIdx}`}
                         href={`/portfolio/${project.slug}`}
                         className="group relative block overflow-hidden"
                       >
-                        {/* Image */}
+                        {/* Image or Video */}
                         <div className="relative w-full h-full min-h-[520px] md:min-h-[600px]">
-                          <Image
-                            src={project.thumbnail}
-                            alt={project.title}
-                            fill
-                            className="object-cover transition-transform duration-700 group-hover:scale-105"
-                            sizes="(max-width: 768px) 50vw, 25vw"
-                          />
+                          {isVideoUrl(project.thumbnail) ? (
+                            <VideoPlayer
+                              url={project.thumbnail}
+                              isBackground={true}
+                              className="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105"
+                            />
+                          ) : (
+                            <Image
+                              src={project.thumbnail}
+                              alt={project.title}
+                              fill
+                              className="object-cover transition-transform duration-700 group-hover:scale-105"
+                              sizes="(max-width: 768px) 50vw, 25vw"
+                            />
+                          )}
 
                           {/* Dark overlay */}
                           <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-all duration-500" />
@@ -195,7 +204,7 @@ export default function OurWorkPage() {
                       transition={{ duration: 0.5, delay: 0.3 }}
                     >
                       <Link
-                        href={`/portfolio/${service.slug}`}
+                        href="/portfolio"
                         className="inline-flex items-center gap-3 px-6 py-3 rounded-full border-2 border-gray-900 text-gray-900 text-xs font-bold tracking-widest uppercase hover:bg-gray-900 hover:text-white transition-all duration-300"
                       >
                         All Portfolio
@@ -208,19 +217,27 @@ export default function OurWorkPage() {
                 {/* Mobile: portfolio grid under service info */}
                 <div className="md:hidden px-4 pb-6">
                   <div className="grid grid-cols-2 gap-3 rounded-[20px] overflow-hidden">
-                    {serviceProjects.slice(0, 4).map((project) => (
+                    {serviceProjects.slice(0, 4).map((project, pIdx) => (
                       <Link
-                        key={project.id}
+                        key={`${project.id}-${pIdx}`}
                         href={`/portfolio/${project.slug}`}
                         className="group relative block aspect-[3/4] rounded-[16px] overflow-hidden"
                       >
-                        <Image
-                          src={project.thumbnail}
-                          alt={project.title}
-                          fill
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                          sizes="50vw"
-                        />
+                        {isVideoUrl(project.thumbnail) ? (
+                          <VideoPlayer
+                            url={project.thumbnail}
+                            isBackground={true}
+                            className="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105"
+                          />
+                        ) : (
+                          <Image
+                            src={project.thumbnail}
+                            alt={project.title}
+                            fill
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            sizes="50vw"
+                          />
+                        )}
                         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors" />
                         <div className="absolute bottom-3 left-3 right-3 text-white">
                           <p className="text-sm font-semibold">{project.client}</p>
