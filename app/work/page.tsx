@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { services, projects, isVideoUrl } from "@/data/projects";
 import { VideoPlayer } from "@/components/ui/video-player";
+import { useLanguage } from "@/components/language-context";
 
 // Accent colors per service index
 const accents = [
@@ -17,6 +18,7 @@ const accents = [
 ];
 
 export default function OurWorkPage() {
+  const { t } = useLanguage();
   return (
     <div className="w-full">
 
@@ -38,9 +40,9 @@ export default function OurWorkPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.05 }}
         >
-          Our{" "}
+          {t('work.hero.title1')}{" "}
           <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-pink-500 to-indigo-500">
-            Work
+            {t('work.hero.title2')}
           </span>
         </motion.h1>
 
@@ -50,8 +52,7 @@ export default function OurWorkPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15 }}
         >
-          Every project tells a story. Explore the brands we've partnered with
-          and the creative solutions we've crafted across every discipline.
+          {t('work.hero.subtitle')}
         </motion.p>
       </section>
 
@@ -177,7 +178,7 @@ export default function OurWorkPage() {
                       viewport={{ once: true }}
                       transition={{ duration: 0.6, delay: 0.2 }}
                     >
-                      <span className="text-xs font-bold tracking-widest text-gray-400 uppercase block mb-2">Clients</span>
+                      <span className="text-xs font-bold tracking-widest text-gray-400 uppercase block mb-2">{t('work.clients')}</span>
                       <div className="flex flex-wrap gap-x-3 gap-y-1">
                         {service.clients.map((client) => (
                           <span key={client} className="text-sm text-gray-700 font-medium">{client}</span>
@@ -193,7 +194,7 @@ export default function OurWorkPage() {
                       viewport={{ once: true }}
                       transition={{ duration: 0.6, delay: 0.25 }}
                     >
-                      {service.projectCount}+ Projects
+                      {service.projectCount}+ {t('work.projects')}
                     </motion.p>
 
                     {/* ALL PORTFOLIO button */}
@@ -207,7 +208,7 @@ export default function OurWorkPage() {
                         href="/portfolio"
                         className="inline-flex items-center gap-3 px-6 py-3 rounded-full border-2 border-gray-900 text-gray-900 text-xs font-bold tracking-widest uppercase hover:bg-gray-900 hover:text-white transition-all duration-300"
                       >
-                        All Portfolio
+                        {t('work.allPortfolio')}
                         <ArrowRight size={14} />
                       </Link>
                     </motion.div>

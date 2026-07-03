@@ -2,69 +2,77 @@
 
 import { motion } from "motion/react";
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns-1";
+import { useLanguage } from "@/components/language-context";
 
 const testimonials = [
     {
-        text: "Kreatifuns membantu kami meningkatkan engagement Instagram lebih dari 3x dalam waktu 4 bulan.",
+        textKey: "testimonial.1",
         image: "https://randomuser.me/api/portraits/women/32.jpg",
         name: "Sarah Wijaya",
         role: "Marketing Manager",
     },
     {
-        text: "Brand identity baru yang dibuat tim Kreatifuns membuat bisnis kami terlihat jauh lebih premium.",
+        textKey: "testimonial.2",
         image: "https://randomuser.me/api/portraits/men/41.jpg",
         name: "Rizky Pratama",
         role: "Fashion Brand Owner",
     },
     {
-        text: "Konten video dan fotografi mereka benar-benar meningkatkan kualitas campaign kami.",
+        textKey: "testimonial.3",
         image: "https://randomuser.me/api/portraits/women/12.jpg",
         name: "Nadya Putri",
         role: "Restaurant Founder",
     },
     {
-        text: "Tim yang responsif dan kreatif. Semua kebutuhan social media kami ditangani dengan sangat baik.",
+        textKey: "testimonial.4",
         image: "https://randomuser.me/api/portraits/men/52.jpg",
         name: "Kevin Santoso",
         role: "Startup Founder",
     },
     {
-        text: "Hasil desain feed Instagram lebih profesional dan konsisten dengan identitas brand kami.",
+        textKey: "testimonial.5",
         image: "https://randomuser.me/api/portraits/women/45.jpg",
         name: "Alya Rahma",
         role: "Beauty Business Owner",
     },
     {
-        text: "Campaign yang mereka buat membantu kami mendapatkan lebih banyak leads berkualitas.",
+        textKey: "testimonial.6",
         image: "https://randomuser.me/api/portraits/men/28.jpg",
         name: "Dimas Saputra",
         role: "Property Developer",
     },
     {
-        text: "Mulai dari branding hingga konten harian, semuanya dieksekusi dengan sangat baik.",
+        textKey: "testimonial.7",
         image: "https://randomuser.me/api/portraits/women/58.jpg",
         name: "Jessica Tan",
         role: "E-Commerce Owner",
     },
     {
-        text: "Kreatifuns benar-benar memahami cara membangun brand yang mudah diingat.",
+        textKey: "testimonial.8",
         image: "https://randomuser.me/api/portraits/men/66.jpg",
         name: "Fajar Nugroho",
         role: "CEO",
     },
     {
-        text: "Kami melihat peningkatan awareness yang signifikan setelah bekerja sama dengan mereka.",
+        textKey: "testimonial.9",
         image: "https://randomuser.me/api/portraits/women/25.jpg",
         name: "Michelle Ong",
         role: "Brand Manager",
     },
 ];
 
-const firstColumn = testimonials.slice(0, 3);
-const secondColumn = testimonials.slice(3, 6);
-const thirdColumn = testimonials.slice(6, 9);
-
 export default function ClientStories() {
+    const { t } = useLanguage();
+
+    const translatedTestimonials = testimonials.map(item => ({
+        ...item,
+        text: t(item.textKey)
+    }));
+
+    const firstColumn = translatedTestimonials.slice(0, 3);
+    const secondColumn = translatedTestimonials.slice(3, 6);
+    const thirdColumn = translatedTestimonials.slice(6, 9);
+
     return (<section className="relative py-32 bg-white"> <div className="container mx-auto px-6">
 
 
@@ -79,17 +87,16 @@ shadow-xl
         >
             <div className="text-center">
                 <span className="text-sm uppercase tracking-[0.3em] text-gray-400 font-light">
-                    Client Stories
+                    {t("home.clientStories.label")}
                 </span>
 
                 <h2 className="mt-6 text-5xl text-5xl md:text-6xl font-medium tracking-tight text-slate-900"
                     style={{ fontFamily: "'Playfair Display', serif" }}>
-                    Brands We've Helped Grow
+                    {t("home.clientStories.title")}
                 </h2>
 
                 <p className="mt-6 text-gray-500 text-sm leading-relaxed max-w-xl mx-auto">
-                    Real stories from businesses that partnered with Kreatifuns
-                    to build stronger brands and grow their digital presence.
+                    {t("home.clientStories.subtitle")}
                 </p>
             </div>
         </div>

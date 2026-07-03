@@ -13,7 +13,8 @@ import {
   Play,
   ChevronLeft,
   ChevronRight,
-  ArrowUpRight
+  ArrowUpRight,
+  Globe
 } from "lucide-react"
 import { useState, useRef } from "react"
 import Image from "next/image"
@@ -25,6 +26,7 @@ import { VideoPlayer } from "@/components/ui/video-player";
 import { HeroBackground } from "@/components/ui/hero-background"
 import ClientStories from "@/components/ui/client-stories"
 import { CinematicFooter } from "@/components/ui/motion-footer";
+import { useLanguage } from "@/components/language-context";
 
 // Mock Data for Software Gallery
 const softwareGallery = [
@@ -215,6 +217,7 @@ const PortfolioCard = ({ item, index, containerRef, router }: any) => {
 
 export default function LandingPage() {
   const router = useRouter();
+  const { lang, setLang, t } = useLanguage();
   const marqueeItems = [
     ...softwareGallery,
     ...softwareGallery,
@@ -503,18 +506,27 @@ before:backdrop-blur-sm
           </div>
 
           <div className="hidden md:flex items-center gap-10 text-sm font-medium text-slate-600">
-            <a href="#home" onClick={(e) => handleNavClick(e, 'home', 'Home')} className="hover:text-brand-coral transition-colors">Home</a>
-            <a href="#services" onClick={(e) => handleNavClick(e, 'services', 'Services')} className="hover:text-brand-coral transition-colors">Services</a>
-            <Link href="/work" className="hover:text-brand-coral transition-colors">Our Work</Link>
-            <Link href="/portfolio" className="hover:text-brand-coral transition-colors">Portofolio</Link>
-            <Link href="/about" className="hover:text-brand-coral transition-colors">About</Link>
-            <a href="#contact" onClick={(e) => handleNavClick(e, 'contact', 'Contact')} className="hover:text-brand-coral transition-colors">Contact</a>
+            <a href="#home" onClick={(e) => handleNavClick(e, 'home', t('nav.home'))} className="hover:text-brand-coral transition-colors">{t('nav.home')}</a>
+            <a href="#services" onClick={(e) => handleNavClick(e, 'services', t('nav.services'))} className="hover:text-brand-coral transition-colors">{t('nav.services')}</a>
+            <Link href="/work" className="hover:text-brand-coral transition-colors">{t('nav.ourWork')}</Link>
+            <Link href="/portfolio" className="hover:text-brand-coral transition-colors">{t('nav.portfolio')}</Link>
+            <Link href="/about" className="hover:text-brand-coral transition-colors">{t('nav.about')}</Link>
+            <Link href="/contact" className="hover:text-brand-coral transition-colors">{t('nav.contact')}</Link>
           </div>
 
-          <div className="hidden md:block">
-            <button className="px-6 py-2.5 rounded-full bg-brand-navy text-white hover:bg-slate-800 transition-all font-medium text-sm shadow-lg hover:shadow-xl hover:-translate-y-0.5">
-              Mulai Konsultasi
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              onClick={() => setLang(lang === 'en' ? 'id' : 'en')}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 bg-white/80 backdrop-blur-sm text-xs font-semibold text-slate-600 hover:border-brand-coral hover:text-brand-coral transition-all"
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span className={lang === 'en' ? 'text-brand-coral' : ''}>EN</span>
+              <span className="text-gray-300">|</span>
+              <span className={lang === 'id' ? 'text-brand-coral' : ''}>ID</span>
             </button>
+            <a href="https://wa.me/6281219944142" target="_blank" rel="noopener noreferrer" className="hidden md:block px-8 py-3.5 rounded-full bg-brand-navy text-white text-sm font-semibold hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-navy/20 transition-all duration-300">
+              {t('nav.cta')}
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -526,24 +538,30 @@ before:backdrop-blur-sm
         {/* Mobile Nav */}
         {isMenuOpen && (
           <div className="md:hidden bg-white border-b border-gray-100 p-6 flex flex-col gap-4 shadow-2xl absolute w-full left-0">
-            <a href="#home" onClick={(e) => handleNavClick(e, 'home', 'Home')} className="text-slate-600 hover:text-brand-coral font-medium text-lg">Home</a>
-            <a href="#services" onClick={(e) => handleNavClick(e, 'services', 'Services')} className="text-slate-600 hover:text-brand-coral font-medium text-lg">Services</a>
-            <Link href="/work" className="text-slate-600 hover:text-brand-coral font-medium text-lg">Our Work</Link>
-            <Link href="/portfolio" className="text-slate-600 hover:text-brand-coral font-medium text-lg">Portofolio</Link>
-            <Link href="/about" className="text-slate-600 hover:text-brand-coral font-medium text-lg">About</Link>
-            <button className="px-6 py-3 rounded-full bg-brand-navy text-white mt-4 font-medium w-full shadow-lg">
-              Mulai Konsultasi
-            </button>
+            <a href="#home" onClick={(e) => handleNavClick(e, 'home', t('nav.home'))} className="text-slate-600 hover:text-brand-coral font-medium text-lg">{t('nav.home')}</a>
+            <a href="#services" onClick={(e) => handleNavClick(e, 'services', t('nav.services'))} className="text-slate-600 hover:text-brand-coral font-medium text-lg">{t('nav.services')}</a>
+            <Link href="/work" className="text-slate-600 hover:text-brand-coral font-medium text-lg">{t('nav.ourWork')}</Link>
+            <Link href="/portfolio" className="text-slate-600 hover:text-brand-coral font-medium text-lg">{t('nav.portfolio')}</Link>
+            <Link href="/about" className="text-slate-600 hover:text-brand-coral font-medium text-lg">{t('nav.about')}</Link>
+            <Link href="/contact" className="text-slate-600 hover:text-brand-coral font-medium text-lg">{t('nav.contact')}</Link>
+            <div className="flex items-center gap-2 pt-2">
+              <Globe className="w-4 h-4 text-slate-500" />
+              <button onClick={() => setLang('en')} className={`px-3 py-1.5 rounded-full text-sm font-semibold transition-all ${lang === 'en' ? 'bg-brand-navy text-white' : 'text-slate-500 hover:text-slate-900'}`}>English</button>
+              <button onClick={() => setLang('id')} className={`px-3 py-1.5 rounded-full text-sm font-semibold transition-all ${lang === 'id' ? 'bg-brand-navy text-white' : 'text-slate-500 hover:text-slate-900'}`}>Indonesia</button>
+            </div>
+            <a href="https://wa.me/6281219944142" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-full bg-brand-navy text-white mt-2 font-medium w-full shadow-lg text-center block">
+              {t('nav.cta')}
+            </a>
           </div>
         )}
       </nav>
 
       {/* 2. Hero Section */}
-      <section id="home" className="relative min-h-[100svh] w-full flex flex-col justify-center overflow-hidden bg-white">
+      <section id="home" className="relative min-h-[90svh] w-full flex flex-col justify-center overflow-hidden bg-white">
         <HeroBackground />
 
         {/* Clean, Elegant Container */}
-        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 pt-32 pb-32 flex flex-col lg:flex-row items-center justify-between min-h-[800px]">
+        <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 pt-32 pb-24 flex flex-col lg:flex-row items-center justify-between">
 
           {/* Main Typography - Left Aligned for Editorial Feel */}
           <div className="relative z-20 w-full lg:w-3/5 flex flex-col pointer-events-none mt-10 lg:mt-0">
@@ -553,34 +571,20 @@ before:backdrop-blur-sm
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-[3.5rem] md:text-7xl lg:text-[8.5rem] font-medium leading-[0.9] tracking-tight text-slate-900"
             >
-              We build <br />
-              <span className="italic font-serif text-transparent bg-clip-text bg-gradient-to-r from-brand-coral via-brand-orange to-brand-blue pr-4">brands</span><br />
-              people <br />
-              remember.
+              {t('home.hero.line1')} <br />
+              <span className="italic font-serif text-transparent bg-clip-text bg-gradient-to-r from-brand-coral via-brand-orange to-brand-blue pr-4">{t('home.hero.line2')}</span><br />
+              {t('home.hero.line3')} <br />
+              {t('home.hero.line4')}
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-12 text-lg md:text-xl text-slate-600 max-w-lg font-light tracking-wide leading-relaxed"
+              className="mt-12 mb-20 lg:mb-12 text-lg md:text-xl text-slate-600 max-w-lg font-light tracking-wide leading-relaxed"
             >
-              From strategy and content creation to social media growth, we transform audience attention into lasting trust.
+              {t('home.hero.subtitle')}
             </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-14 flex items-center gap-8 pointer-events-auto"
-            >
-              <button className="group flex items-center gap-4 text-slate-900 uppercase tracking-widest text-xs font-semibold hover:text-brand-coral transition-colors">
-                <div className="w-14 h-14 rounded-full border border-slate-300 bg-white/80 backdrop-blur-sm flex items-center justify-center group-hover:border-brand-coral transition-colors backdrop-blur-sm">
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </div>
-                Start Your Journey
-              </button>
-            </motion.div>
           </div>
 
           {/* Creative Showcase Collage */}
@@ -655,8 +659,6 @@ before:backdrop-blur-sm
           </div>
         </div>
 
-      </section>
-
       {/* Premium Bottom Stats */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -670,7 +672,7 @@ before:backdrop-blur-sm
             <div>
               <p className="text-2xl font-bold text-slate-900">50+</p>
               <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 mt-1">
-                Brands Served
+                {t('home.stats.brandsServed')}
               </p>
             </div>
 
@@ -679,7 +681,7 @@ before:backdrop-blur-sm
             <div>
               <p className="text-2xl font-bold text-slate-900">500+</p>
               <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 mt-1">
-                Creative Assets
+                {t('home.stats.creativeAssets')}
               </p>
             </div>
 
@@ -688,7 +690,7 @@ before:backdrop-blur-sm
             <div>
               <p className="text-2xl font-bold text-slate-900">100M+</p>
               <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 mt-1">
-                Total Reach
+                {t('home.stats.totalReach')}
               </p>
             </div>
           </div>
@@ -700,12 +702,13 @@ before:backdrop-blur-sm
             </span>
 
             <span className="text-[10px] uppercase tracking-[0.2em] text-slate-500">
-              Available for new projects
+              {t('home.stats.available')}
             </span>
           </div>
 
         </div>
       </motion.div>
+      </section>
 
 
 
@@ -731,20 +734,20 @@ before:backdrop-blur-sm
           {/* BIG BG TEXT */}
           <div className="absolute inset-x-0 top-20 flex justify-center pointer-events-none">
             <h2 className="text-[100px] md:text-[180px] font-serif font-bold tracking-[0.2em] text-slate-900/[0.04] select-none">
-              Services
+              {t('home.services.bgText')}
             </h2>
           </div>
 
           {/* HEADING */}
           <div className="text-center relative z-10 mb-20">
             <h2 className="text-6xl md:text-7xl font-medium tracking-tight text-slate-900 mb-6">
-              Our{" "}
+              {t('home.services.title1')}{" "}
               <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-brand-coral via-brand-orange to-brand-blue">
-                Services
+                {t('home.services.title2')}
               </span>
             </h2>
             <p className="text-slate-600 text-lg max-w-3xl mx-auto leading-relaxed">
-              A curated collection of branding, content, and digital campaigns crafted to help businesses stand out and grow.
+              {t('home.services.subtitle')}
             </p>
           </div>
 
@@ -820,9 +823,9 @@ before:backdrop-blur-sm
         {/* Heading */}
         <div className="absolute top-12 inset-x-0 flex justify-center z-10 pointer-events-none">
           <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-slate-900 text-center px-4">
-            Crafted with{" "}
+            {t('home.tools.title1')}{" "}
             <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-brand-coral via-brand-orange to-brand-blue">
-              Industry Standard Tools
+              {t('home.tools.title2')}
             </span>
           </h2>
         </div>
@@ -864,7 +867,7 @@ before:backdrop-blur-sm
         transition-all
       "
             >
-              Get Started →
+              {t('home.tools.cta')}
             </button>
           </div>
         </div>

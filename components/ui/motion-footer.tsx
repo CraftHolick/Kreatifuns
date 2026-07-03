@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { useLanguage } from "@/components/language-context";
 
 // Register ScrollTrigger safely for React
 if (typeof window !== "undefined") {
@@ -198,17 +199,18 @@ MagneticButton.displayName = "MagneticButton";
 // -------------------------------------------------------------------------
 // 3. MAIN COMPONENT
 // -------------------------------------------------------------------------
-const MarqueeItem = () => (
+const MarqueeItem = ({ t }: { t: (key: string) => string }) => (
     <div className="flex items-center space-x-12 px-6">
-        <span>Creative That Converts</span> <span className="text-slate-300">✦</span>
-        <span>Brand Strategy</span> <span className="text-slate-300">✦</span>
-        <span>Social Media Growth</span> <span className="text-slate-300">✦</span>
-        <span>UI/UX Design</span> <span className="text-slate-300">✦</span>
-        <span>Video Production</span> <span className="text-slate-300">✦</span>
+        <span>{t('footer.marquee.1')}</span> <span className="text-slate-300">✦</span>
+        <span>{t('footer.marquee.2')}</span> <span className="text-slate-300">✦</span>
+        <span>{t('footer.marquee.3')}</span> <span className="text-slate-300">✦</span>
+        <span>{t('footer.marquee.4')}</span> <span className="text-slate-300">✦</span>
+        <span>{t('footer.marquee.5')}</span> <span className="text-slate-300">✦</span>
     </div>
 );
 
 export function CinematicFooter({ hidePortfolioButton = false }: { hidePortfolioButton?: boolean }) {
+    const { t } = useLanguage();
     const wrapperRef = useRef<HTMLDivElement>(null);
     const giantTextRef = useRef<HTMLDivElement>(null);
     const headingRef = useRef<HTMLHeadingElement>(null);
@@ -296,8 +298,8 @@ export function CinematicFooter({ hidePortfolioButton = false }: { hidePortfolio
                     {/* 1. Diagonal Sleek Marquee (Top of footer) */}
                     <div className="absolute top-12 left-0 w-full overflow-hidden border-y border-slate-200/50 bg-white/80 backdrop-blur-md py-4 z-10 -rotate-2 scale-110 shadow-[0_0_40px_rgba(0,0,0,0.03)]">
                         <div className="flex w-max animate-footer-scroll-marquee text-xs md:text-sm font-bold tracking-[0.3em] text-slate-500 uppercase">
-                            <MarqueeItem />
-                            <MarqueeItem />
+                            <MarqueeItem t={t} />
+                            <MarqueeItem t={t} />
                         </div>
                     </div>
 
@@ -305,25 +307,25 @@ export function CinematicFooter({ hidePortfolioButton = false }: { hidePortfolio
                     <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 mt-20 w-full max-w-5xl mx-auto">
                         <div ref={headingRef} className="flex flex-col items-center">
                             <h2 className="text-5xl md:text-7xl lg:text-8xl font-serif font-medium tracking-tight mb-6 text-center text-slate-900">
-                                Let's build{" "}
+                                {t('footer.heading1')}{" "}
                                 <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-[#FF5A5F] via-[#F7B34C] to-[#3D8BFF]">
-                                    something
+                                    {t('footer.heading2')}
                                 </span>{" "}
-                                great.
+                                {t('footer.heading3')}
                             </h2>
                             <p className="text-lg md:text-xl text-slate-600 mb-12 text-center max-w-2xl mx-auto">
-                                Join the innovative brands that trust Kreatifuns to deliver exceptional digital experiences and measurable growth.
+                                {t('footer.subtitle')}
                             </p>
                         </div>
 
                         <div ref={linksRef} className="flex flex-col items-center gap-6 w-full">
                             <div className="flex flex-wrap justify-center gap-4 w-full">
-                                <MagneticButton as="a" href="#services" className="px-10 py-5 rounded-full font-bold text-sm md:text-base hover:scale-105 transition-all duration-300 shadow-lg bg-[#1E2A4A] text-white">
-                                    Mulai Konsultasi
+                                <MagneticButton as="a" href="https://wa.me/6281219944142" target="_blank" rel="noopener noreferrer" className="px-10 py-5 rounded-full font-bold text-sm md:text-base hover:scale-105 transition-all duration-300 shadow-lg bg-[#1E2A4A] text-white">
+                                    {t('footer.cta')}
                                 </MagneticButton>
                                 {!hidePortfolioButton && (
                                     <MagneticButton as="a" href="#portfolio" className="footer-glass-pill px-10 py-5 rounded-full text-slate-900 font-bold text-sm md:text-base">
-                                        Lihat Portofolio
+                                        {t('footer.portfolio')}
                                     </MagneticButton>
                                 )}
                             </div>
@@ -348,12 +350,12 @@ export function CinematicFooter({ hidePortfolioButton = false }: { hidePortfolio
 
                         {/* Copyright */}
                         <div className="text-slate-500 text-[10px] md:text-xs font-semibold tracking-widest uppercase order-2 md:order-1">
-                            © {new Date().getFullYear()} Kreatifuns Studio. All rights reserved.
+                            © {new Date().getFullYear()} Kreatifuns Studio. {t('footer.copyright')}
                         </div>
 
                         <div className="footer-glass-pill px-6 py-3 rounded-full flex items-center gap-3 order-1 md:order-2 cursor-default">
                             <span className="text-slate-500 text-[10px] md:text-xs font-bold uppercase tracking-widest">
-                                Crafted with
+                                {t('footer.craftedWith')}
                             </span>
 
                             <span className="animate-footer-heartbeat text-sm text-red-500">
@@ -361,7 +363,7 @@ export function CinematicFooter({ hidePortfolioButton = false }: { hidePortfolio
                             </span>
 
                             <span className="text-slate-500 text-[10px] md:text-xs font-bold uppercase tracking-widest">
-                                by
+                                {t('footer.by')}
                             </span>
 
                             <Image
